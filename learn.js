@@ -7,17 +7,6 @@ let queue = [];    // cards still to see; queue[0] is on screen
 let past = [];  // earlier states, for "Previous card"
 let turned = false;
 
-const inDeck = (id) => (id === "all" ? CARDS : CARDS.filter((c) => c.deck.id === id));
-
-function shuffled(cards) {
-  const a = [...cards];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 function deal({ everything = false } = {}) {
   let cards = inDeck(prefs.deck);
   if (prefs.skip && !everything) cards = cards.filter((c) => !known.has(c.id));
@@ -85,7 +74,8 @@ function turn() {
 function mark(knows) {
   const card = queue[0];
   if (!card || !turned) return;
-  past.push({ queue: [...queue], id: card.id, wasKnown: known.has(card.id) });
+  const day = dayKey();
+  past.push({ queue: [...queue], id: card.id, wasKnown: known.has(card.id), day });
   queue.shift();
   if (knows) {
     known.add(card.id);
@@ -94,7 +84,8 @@ function mark(knows) {
     // Bring it back soon, but not straight away.
     queue.splice(Math.min(queue.length, 8), 0, card);
   }
-  store.write("known", [...known]);
+  recordFlashcard();
+  toast(claimStamps());
   drawDecks();
   showCard();
   if (queue.length) $("#card").focus({ preventScroll: true });
@@ -107,7 +98,8 @@ function goBack() {
   queue = last.queue;
   if (last.wasKnown) known.add(last.id);
   else known.delete(last.id);
-  store.write("known", [...known]);
+  // Take it off today's count, unless midnight has passed since.
+  recordFlashcard(last.day === dayKey() ? -1 : 0);
   drawDecks();
   showCard();
 }
@@ -125,15 +117,15 @@ function drawDecks() {
       b.querySelector(".name").textContent = deck.name;
       b.addEventListener("click", () => {
         prefs.deck = deck.id;
-        store.write("prefs", prefs);
+        store.write("prefs", { ...store.read("prefs", {}), ...prefs });
         drawDecks();
         deal();
-        // On a phone the topics sit below the card.
-        if ($(".desk").getBoundingClientRect().top < 0) $(".desk").scrollIntoView();
+        if ($("#topics").hidePopover && $("#topics").matches(":popover-open")) $("#topics").hidePopover();
       });
       $("#decks").append(b);
     }
   }
+  $("#chosen").textContent = rows.find((r) => r.id === prefs.deck).name;
   for (const b of $("#decks").children) {
     const cards = inDeck(b.dataset.id);
     const learnt = cards.filter((c) => known.has(c.id)).length;
@@ -142,8 +134,63 @@ function drawDecks() {
   }
 }
 
+let toastTimer;
+function toast(stamps) {
+  if (!stamps.length) return;
+  const words = document.createElement("a");
+  words.href = "album.html";
+  words.textContent = `You earned a stamp: ${stampName(stamps[0])}`;
+  $("#toast").replaceChildren(stampNode(stamps[0]), words);
+  $("#toast").classList.add("up");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("#toast").classList.remove("up"), 5000);
+}
+
+// Once a card is turned it can be swiped: right to know it, left to keep learning it.
+let drag = null;
+let swiped = false;
+const SWIPE = 80;
+$("#card").addEventListener("pointerdown", (e) => {
+  swiped = false;
+  if (turned && e.pointerType !== "mouse" && e.isPrimary) drag = { x: e.clientX, dx: 0 };
+});
+$("#card").addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  drag.dx = e.clientX - drag.x;
+  if (!swiped && Math.abs(drag.dx) < 10) return;
+  swiped = true;
+  $("#card").style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 30}deg)`;
+  $("#know").classList.toggle("hot", drag.dx > SWIPE);
+  $("#learning").classList.toggle("hot", drag.dx < -SWIPE);
+});
+function drop(e) {
+  if (!drag) return;
+  const { dx } = drag;
+  drag = null;
+  $("#know").classList.remove("hot");
+  $("#learning").classList.remove("hot");
+  const el = $("#card");
+  const from = { transform: el.style.transform || "none" };
+  el.style.transform = "";
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (e.type !== "pointerup" || Math.abs(dx) <= SWIPE) {
+    if (dx && !calm) el.animate([from, { transform: "none" }], { duration: 180, easing: "ease-out" });
+    return;
+  }
+  const card = queue[0];
+  const away = { transform: `translateX(${dx > 0 ? 120 : -120}%) rotate(${dx > 0 ? 14 : -14}deg)`, opacity: 0 };
+  const flight = el.animate([from, away], { duration: 170, easing: "ease-in", fill: "forwards" });
+  setTimeout(() => {
+    flight.cancel();
+    if (queue[0] === card) mark(dx > 0);
+  }, calm ? 0 : 170);
+}
+$("#card").addEventListener("pointerup", drop);
+$("#card").addEventListener("pointercancel", drop);
+
 $("#card").addEventListener("click", () => {
-  if (!String(getSelection())) turn();
+  if (!swiped && !String(getSelection())) turn();
+  swiped = false;
 });
 $("#show").addEventListener("click", turn);
 $("#learning").addEventListener("click", () => mark(false));
@@ -155,18 +202,10 @@ for (const key of ["shuffle", "skip"]) {
   $("#" + key).checked = prefs[key];
   $("#" + key).addEventListener("change", (e) => {
     prefs[key] = e.target.checked;
-    store.write("prefs", prefs);
+    store.write("prefs", { ...store.read("prefs", {}), ...prefs });
     deal();
   });
 }
-
-$("#reset").addEventListener("click", () => {
-  if (!known.size || !confirm(`Clear your progress on ${known.size} known cards?`)) return;
-  known.clear();
-  store.write("known", []);
-  drawDecks();
-  deal();
-});
 
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;

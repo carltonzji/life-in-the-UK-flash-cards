@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9e1de" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141b1a" media="(prefers-color-scheme: dark)">
+<title>Flashcards: Life in the UK</title>
+<meta name="description" content="Free flashcards covering the facts in the official Life in the UK handbook, with a printable version.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Flashcards</h1>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>Play</a>
+    <a href="learn.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12"/></svg>Cards</a>
+    <a href="album.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Stamps</a>
+    <a href="stats.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Progress</a>
+  </nav>
+</header>
+
+<main class="study">
+  <section class="desk" aria-label="Current card">
+    <button type="button" class="button chooser" popovertarget="topics"><span id="chosen"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="card" id="card" tabindex="-1">
+      <div class="turner">
+        <div class="stamp front"><div class="face">
+          <p class="deck-name"></p>
+          <p class="question"></p>
+          <p class="number"></p>
+        </div></div>
+        <div class="stamp back"><div class="face">
+          <p class="asked"></p>
+          <div class="reply" aria-live="polite">
+            <p class="answer"></p>
+            <p class="note"></p>
+          </div>
+          <p class="number"></p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="done" id="done" hidden>
+      <h2></h2>
+      <p>Go through them again, or pick another topic.</p>
+      <button type="button" class="button main" id="again">Go through them again</button>
+    </div>
+
+    <div class="actions" id="actions">
+      <button type="button" class="button main" id="show">Show answer</button>
+      <button type="button" class="button" id="learning" hidden>Still learning</button>
+      <button type="button" class="button main" id="know" hidden>I know this</button>
+    </div>
+    <div class="under">
+      <button type="button" class="link" id="back">Previous card</button>
+      <span id="left" role="status"></span>
+    </div>
+    <p class="keys">Keyboard: <kbd>Space</kbd> turns the card, <kbd>←</kbd> still learning, <kbd>→</kbd> I know this</p>
+    <p class="touch">Tap to turn. Then swipe right if you know it, or left if you’re still learning it.</p>
+  </section>
+
+  <section class="topics" id="topics" popover aria-labelledby="topics-title">
+    <h2 id="topics-title">Topics</h2>
+    <div id="decks"></div>
+    <label class="check"><input type="checkbox" id="shuffle"> Shuffle the cards</label>
+    <label class="check"><input type="checkbox" id="skip"> Leave out cards I know</label>
+    <a class="button" href="print.html">Print the cards</a>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<footer>
+  <p>The real test questions are not published. These questions are original, unofficial study notes on the facts in the handbook the test is based on, <em>Life in the United Kingdom: A Guide for New Residents</em> (3rd edition). Learn from the handbook too, and check <a href="https://www.gov.uk/life-in-the-uk-test">GOV.UK</a> for the current rules.</p>
+  <p>Your progress is saved only in this browser. You can <a href="stats.html#data">move it to another device</a>.</p>
+</footer>
+
+<script src="cards/1-values-and-history.js"></script>
+<script src="cards/2-modern-history.js"></script>
+<script src="cards/3-society.js"></script>
+<script src="cards/4-government-and-law.js"></script>
+<script src="common.js"></script>
+<script src="progress.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>

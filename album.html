@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9e1de" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141b1a" media="(prefers-color-scheme: dark)">
+<title>Stamp album: Life in the UK flashcards</title>
+<meta name="description" content="The stamps you have earned by learning the Life in the UK flashcards.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Stamp album</h1>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>Play</a>
+    <a href="learn.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12"/></svg>Cards</a>
+    <a href="album.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Stamps</a>
+    <a href="stats.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Progress</a>
+  </nav>
+</header>
+
+<main class="album">
+  <p class="lead" id="count"></p>
+  <p>The number on a stamp is how many cards in that topic you need to know. A card counts as known when you press “I know this”, or get it right twice running in a quiz. Stamps are yours to keep.</p>
+  <div id="pages"></div>
+</main>
+
+<footer>
+  <p>Your progress is saved only in this browser. You can <a href="stats.html#data">move it to another device</a>.</p>
+</footer>
+
+<script src="cards/1-values-and-history.js"></script>
+<script src="cards/2-modern-history.js"></script>
+<script src="cards/3-society.js"></script>
+<script src="cards/4-government-and-law.js"></script>
+<script src="common.js"></script>
+<script src="progress.js"></script>
+<script src="album.js"></script>
+</body>
+</html>

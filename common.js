@@ -1,4 +1,4 @@
-// Shared by the study page and the print page.
+// Shared by every page.
 
 // Straight apostrophes in the card files become proper ones on the page.
 const tidy = (text) => (text || "").replace(/'/g, "’");
@@ -11,15 +11,29 @@ function cardId(question) {
 }
 
 const CARDS = DECKS.flatMap((deck) =>
-  deck.cards.map(([question, answer, note], i) => ({
+  deck.cards.map(([question, answer, note, options, asked], i) => ({
     id: cardId(question),
     deck,
     number: i + 1,
     question: tidy(question),
     answer: tidy(answer),
     note: tidy(note),
+    // The first option is the right one. Cards without options are never asked in a quiz.
+    options: options && options.map(tidy),
+    asked: tidy(asked || question),
   }))
 );
+const cardById = new Map(CARDS.map((card) => [card.id, card]));
+const inDeck = (id) => (id === "all" ? CARDS : CARDS.filter((card) => card.deck.id === id));
+
+function shuffled(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 // Storage can be blocked (private windows), so the site must work without it.
 const store = {

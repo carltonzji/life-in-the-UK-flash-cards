@@ -1,10 +1,20 @@
 # Life in the UK flashcards
 
-Flashcards for the Life in the UK Test, with a printable version. It is a plain static site: no build step and nothing to install.
+Quizzes, practice tests and flashcards for the Life in the UK Test, with a printable version. It is a plain static site: no build step and nothing to install. It works on phones and computers.
 
-- `index.html` is the study page. It remembers which cards you know in your browser.
+- `index.html` is the front page: ten-question rounds, a 60-second race and a practice test with 24 questions in 45 minutes.
+- `learn.html` has the flashcards. On a phone you can swipe them.
+- `album.html` shows the stamps earned by learning cards, keeping a streak and passing practice tests.
+- `stats.html` shows progress: answers by day, right answers by topic, test scores and the questions missed most. You can save a copy there and load it on another device.
 - `print.html` makes A4 pages: double-sided cards, fold-over cards or a question and answer list.
-- `cards/` holds the questions, one line per card. Edit these files to change the cards.
+- `cards/` holds the questions, one line per card. Edit these files to change the cards. The top of each file explains the format.
+- `progress.js` holds the rules for streaks and stamps.
+
+Progress is saved only in the visitor's own browser. Saved progress is tied to a card's question, so rewording a question resets that card.
+
+## The quiz
+
+733 of the 835 cards have four answers to choose from, and only those appear in quizzes and practice tests. The wrong answers were written for this site. The other cards, mostly ones that ask for a list, are flashcards only.
 
 ## About the questions
 
