@@ -24,10 +24,6 @@ The cards have been checked against two online copies of the handbook text, but 
 
 This is an unofficial study aid. Check it against the handbook and [GOV.UK](https://www.gov.uk/life-in-the-uk-test).
 
-## Publishing on GitHub Pages
+## GitHub Pages
 
-1. Push this folder to a public GitHub repository.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder, and save.
-
-The site appears at `https://<username>.github.io/<repository>/` after a minute or two.
+https://carltonzji.github.io/life-in-the-UK-flash-cards/
