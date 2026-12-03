@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life in the UK flashcards</title>
+<meta name="description" content="Free flashcards covering the facts in the official Life in the UK handbook, with a printable version.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Life in the UK flashcards</h1>
+  <a class="button" href="print.html">Print the cards</a>
+</header>
+
+<main class="study">
+  <section class="desk" aria-label="Current card">
+    <div class="card" id="card" tabindex="-1">
+      <div class="turner">
+        <div class="stamp front"><div class="face">
+          <p class="deck-name"></p>
+          <p class="question"></p>
+          <p class="number"></p>
+        </div></div>
+        <div class="stamp back"><div class="face">
+          <p class="asked"></p>
+          <div class="reply" aria-live="polite">
+            <p class="answer"></p>
+            <p class="note"></p>
+          </div>
+          <p class="number"></p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="done" id="done" hidden>
+      <h2></h2>
+      <p>Go through them again, or pick another topic.</p>
+      <button type="button" class="button main" id="again">Go through them again</button>
+    </div>
+
+    <div class="actions" id="actions">
+      <button type="button" class="button main" id="show">Show answer</button>
+      <button type="button" class="button" id="learning" hidden>Still learning</button>
+      <button type="button" class="button main" id="know" hidden>I know this</button>
+    </div>
+    <div class="under">
+      <button type="button" class="link" id="back">Previous card</button>
+      <span id="left" role="status"></span>
+    </div>
+    <p class="keys">Keyboard: <kbd>Space</kbd> turns the card, <kbd>←</kbd> still learning, <kbd>→</kbd> I know this</p>
+  </section>
+
+  <section class="topics" aria-labelledby="topics-title">
+    <h2 id="topics-title">Topics</h2>
+    <div id="decks"></div>
+    <label class="check"><input type="checkbox" id="shuffle"> Shuffle the cards</label>
+    <label class="check"><input type="checkbox" id="skip"> Leave out cards I know</label>
+    <button type="button" class="link" id="reset">Clear my progress</button>
+  </section>
+</main>
+
+<footer>
+  <p>The real test questions are not published. These cards are original, unofficial study notes on the facts in the handbook the test is based on, <em>Life in the United Kingdom: A Guide for New Residents</em> (3rd edition). Learn from the handbook too, and check <a href="https://www.gov.uk/life-in-the-uk-test">GOV.UK</a> for the current rules.</p>
+  <p>Your progress is saved only in this browser.</p>
+</footer>
+
+<script src="cards/1-values-and-history.js"></script>
+<script src="cards/2-modern-history.js"></script>
+<script src="cards/3-society.js"></script>
+<script src="cards/4-government-and-law.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

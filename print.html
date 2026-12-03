@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print the Life in the UK flashcards</title>
+<meta name="description" content="Print Life in the UK flashcards on A4: double-sided cards, fold-over cards or a question and answer list.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="print.css">
+<style id="page-rule"></style>
+</head>
+<body>
+<header class="top">
+  <h1>Print the flashcards</h1>
+  <a class="button" href="./">Back to the cards</a>
+</header>
+
+<form class="setup" id="setup">
+  <fieldset>
+    <legend>Layout</legend>
+    <label class="choice"><input type="radio" name="layout" value="duplex">
+      <span><b>Double-sided cards</b> Ten to a sheet, with answers on the back. Needs a printer that prints both sides.</span></label>
+    <label class="choice"><input type="radio" name="layout" value="fold">
+      <span><b>Fold-over cards</b> Five to a sheet, printed on one side. Cut into strips, fold down the middle and glue.</span></label>
+    <label class="choice"><input type="radio" name="layout" value="list">
+      <span><b>Question and answer list</b> Two columns with nothing to cut out. Uses the least paper.</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Topics</legend>
+    <div id="topics"></div>
+    <button type="button" class="link" id="toggle-all"></button>
+    <label class="check" id="unknown-row"><input type="checkbox" id="unknown"> <span></span></label>
+  </fieldset>
+  <div class="go">
+    <p id="total" role="status"></p>
+    <p id="advice"></p>
+    <button type="submit" class="button main" id="print">Print</button>
+  </div>
+</form>
+
+<div id="preview" aria-label="Preview of the printed pages" role="region"></div>
+
+<script src="cards/1-values-and-history.js"></script>
+<script src="cards/2-modern-history.js"></script>
+<script src="cards/3-society.js"></script>
+<script src="cards/4-government-and-law.js"></script>
+<script src="common.js"></script>
+<script src="print.js"></script>
+</body>
+</html>
